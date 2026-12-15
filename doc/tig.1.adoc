@@ -45,6 +45,16 @@ together. For example, run tig -Sfoo instead of tig -S foo, and tig --grep=foo
 instead of tig --grep foo, otherwise foo will be interpreted as a revision
 rather than an argument.
 
+Revision exclusions affect which commits Git walks, not which ref names Tig
+shows next to those commits. Put '--exclude=<glob>' before the ref-selection
+option it applies to. For example, to leave commits reachable only through
+git-annex branches out of the main view:
+
+    tig --exclude=refs/heads/git-annex --exclude='refs/remotes/*/git-annex' --all
+
+A commit also reachable through an included ref will still appear, and Tig
+may still label it with the excluded ref's name.
+
 show::
 	Open diff view using the given git-show(1) options.
 
