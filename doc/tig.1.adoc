@@ -144,6 +144,20 @@ Pretend as if all the refs in `refs/` are listed on the command line:
 $ tig --all
 -----------------------------------------------------------------------------
 
+Display branch, remote-tracking and tag history without the local
+`git-annex` branch or `origin/git-annex`:
+-----------------------------------------------------------------------------
+$ tig --exclude=git-annex --branches --exclude=origin/git-annex --remotes --tags
+-----------------------------------------------------------------------------
+
+Tig passes these options to git-log(1). An `--exclude` pattern is used by
+the next ref selector only, so give `--branches` and `--remotes` their own
+patterns. Omit the `refs/heads/` and `refs/remotes/` prefixes for those
+selectors. With `--all`, use full patterns such as
+`--exclude=refs/heads/git-annex` and place them before `--all`.
+This controls which refs seed the history; commits still reachable from
+included refs can still appear.
+
 Display differences between two branches:
 -----------------------------------------------------------------------------
 $ tig test..master
